@@ -93,6 +93,12 @@ To make the 1080p60 gameplay reel, run `.\Scripts\Record.ps1` after building the
 
 ## Website
 
-GitHub Pages serves [the game website](https://nearbycoder.github.io/beet-64/) from the `docs` directory on `main`. Open `docs/index.html` to preview it locally. The page uses the in-game fonts and button atlas. Its gallery lists the four rescues, seeds, checkpoints and guardian for each course. The embedded 720p video loads when you select **Watch trailer**. The [1080p60 recording](https://github.com/nearbycoder/beet-64/releases/latest/download/Beet64-Gameplay.mp4) is also available separately.
+[The game website](https://nearbycoder.github.io/beet-64/) uses the in-game fonts and button atlas. Its gallery lists the rescues, seeds, checkpoints and guardians in all 24 worlds. The captioned 720p video loads when you select **Watch trailer**. You can also download the [1080p60 recording](https://github.com/nearbycoder/beet-64/releases/latest/download/Beet64-Gameplay.mp4).
+
+Edit the site in `docs` on `main` and open `docs/index.html` to preview it. GitHub Pages serves the root of the `gh-pages` branch. To publish a site update after committing and pushing it on `main`, run the following command from the repository root.
+
+```sh
+git subtree push --prefix=docs origin gh-pages
+```
 
 Created in [T3 Code](https://t3.codes). [Bloodshot license](Art/Licenses/Bloodshot-MIT.txt) · [Fredoka license](Art/Fonts/fredoka-OFL.txt) · [Titan One license](Art/Fonts/titanone-OFL.txt)
