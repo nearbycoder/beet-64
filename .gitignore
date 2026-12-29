@@ -1,0 +1,16 @@
+/.tools/
+/.vs/
+/.vscode/
+/.idea/
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Builds/
+/Build/Windows/FileOpenOrder/
+/Art/Masters/
+__pycache__/
+*.sln
+*.suo
+*.VC.db
+*.user

@@ -1,0 +1,74 @@
+BEET 64
+A 3D platform adventure through 24 paintings
+
+Extract the whole folder, open Beet64.exe and choose Start game.
+Keep the Beet64 and Engine folders beside the launcher. You'll need a
+64-bit Windows PC and a DirectX 12 graphics card with Shader Model 6.
+The Microsoft x64 runtime installer is in Engine\Extras\Redist\en-us.
+
+YOUR FIRST RESCUE
+
+Follow the main garden path to the floating key. Enter Rootspire Castle,
+go through the green door on your left and jump into Sunwheel Farm.
+Across the bridge, turn left and jump up the two stumps. A baby beet
+is waiting among the flowers.
+
+Hold Jump for height. Press again in the air to spin higher. Try jumping
+just as you touch a wall. After kicking away you can double jump again.
+Press Dash to break crates and beat bugs. Slam onto switches from above.
+
+Open Controls.png for the full keyboard, Xbox and touchscreen layout.
+Choose Options, then Camera & controls to adjust mouse, stick and swipe
+speeds, invert the camera, change stick dead zones or adjust vibration.
+Use the Light graphics setting if the game runs slowly.
+
+KEYBOARD AND MOUSE
+
+W A S D move        Mouse or arrows look     Mouse wheel zooms
+Space jumps         Shift / left click dash  C / Ctrl / right click slam
+Hold F to focus     R centers the camera     M opens the map or journal
+Tab shows help      Esc or P pauses          Enter selects, Esc goes back
+
+XBOX CONTROLLER
+
+Left stick moves    Right stick looks        Click right stick to center
+A or RB jumps       X or RT dashes           B slams
+Hold Y or LT to focus                        LB opens the map or journal
+View shows help     Menu pauses              A selects, B goes back
+Press D-pad up or down to zoom while playing. In menus, use the left
+stick or D-pad to move, and press left or right to adjust settings.
+
+WINDOWS TOUCHSCREEN
+
+Move with your left thumb. Swipe with your right thumb to look around.
+Drag on Jump while holding it to turn the camera in the air. Pinch or
+spread two fingers on open space on the right to zoom out or in.
+Tap the map or pause button below the hearts. Lift your finger to select
+a menu option. Slide off the option to cancel. To keep touch buttons
+visible with keyboard input, set Touch controls to Show in Options.
+
+OPEN THE NEXT GALLERY
+
+Each painting has four baby beets to rescue. Pick a mission in the
+journal, then hold Focus to face its next target. Rescue at least two
+babies and beat the local guardian, if present, to ring the harvest bell.
+In battle, dodge the attacks and wait for stars. Dash or stomp to hit.
+
+Each gallery's fourth painting opens after six rescues across the first
+three paintings. Rescue at least one in each and beat the miniboss in the
+second painting. Defeat the fourth painting's boss for the next key.
+Use the castle map to travel to an unlocked door.
+
+SAVING AND RETURNING
+
+Progress saves automatically. Continue brings you to the castle.
+Jump back through your last painting to resume from a saved checkpoint.
+Play again starts a fresh run and keeps lifetime rescues and seeds.
+Save files are under %LOCALAPPDATA%\Beet64\Saved\SaveGames.
+Erase progress clears both the main save and the recovery copy.
+
+Made with Unreal Engine 5.9 and Bloodshot by Anomaly.
+Lettering uses Titan One and Fredoka. See Licenses and NOTICES.txt.
+Unreal Engine is a trademark or registered trademark of Epic Games, Inc.
+in the United States of America and elsewhere. Unreal Engine,
+Copyright 1998-2026, Epic Games, Inc. All rights reserved.

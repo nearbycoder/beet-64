@@ -1,0 +1,81 @@
+/// Beet 64. Small game sounds synthesized at 48 kHz for the effects bus.
+namespace bloodshot.sprouts
+
+priv fn cut(name: str, move track: audio.sfx.Track) needs { std.sys.Fs } fails { bloodshot.Error } {
+    bloodshot.write_wav_i16("target/${name}.wav", track.master_clean(-18.0, -2.0))?
+}
+
+priv fn build() needs { std.sys.Fs } fails { bloodshot.Error } {
+    let hop = audio.sfx.Track.new(bloodshot.ms(255), 48000u32)
+    hop.tap(0, 360.0, 0.44, 80.0, 0.08, 0.0, 0.37)
+    hop.glide_tone(0, 175.0, 180.0, 670.0, 0.0, 0.0, 0.57)
+    hop.brush(0, 145.0, 2500.0, 0.0, 0.12)
+    cut("Hop", move hop)?
+
+    let wind = audio.sfx.Track.new(bloodshot.ms(390), 48000u32)
+    wind.sweep(0, 290.0, 260.0, 3100.0, 0.9, -0.36, 0.3, 0.64)
+    wind.sweep(bloodshot.ms(75), 240.0, 1300.0, 120.0, 1.7, 0.25, -0.25, 0.55)
+    cut("Swoosh", move wind)?
+
+    let plop = audio.sfx.Track.new(bloodshot.ms(250), 48000u32)
+    plop.tap(0, 182.0, 0.48, 133.0, 0.24, 0.0, 0.4)
+    plop.brush(0, 154.0, 833.0, 0.0, 0.4)
+    cut("Land", move plop)?
+
+    let pip = audio.sfx.Track.new(bloodshot.ms(390), 48000u32)
+    pip.chime(0, 932.0, 135.0, 0.27, -0.09, 0.4)
+    pip.chime(bloodshot.ms(49), 1475.0, 288.0, 0.18, 0.09, 0.31)
+    cut("Seed", move pip)?
+
+    let sun = audio.sfx.Track.new(bloodshot.ms(1130), 48000u32)
+    sun.modal_pop(0, 0.66)
+    sun.add_harmonic_tick(0.04, 653.0, -0.3, -8.0)
+    sun.add_harmonic_tick(0.13, 989.0, 0.22, -9.0)
+    sun.add_harmonic_tick(0.23, 1307.0, 0.0, -10.0)
+    sun.chime(bloodshot.ms(218), 1310.0, 800.0, 0.2, 0.0, 0.39)
+    cut("Flower", move sun)?
+
+    let boing = audio.sfx.Track.new(bloodshot.ms(465), 48000u32)
+    boing.sub_lock(0, 330.0, 88.0, 130.0, 0.56)
+    boing.glide_tone(bloodshot.ms(41), 355.0, 126.0, 1168.0, 0.0, 0.0, 0.58)
+    cut("Bounce", move boing)?
+
+    let hit = audio.sfx.Track.new(bloodshot.ms(530), 48000u32)
+    hit.stamp_thunk(0, 0.0, 0.67)
+    hit.glide_tone(0, 295.0, 365.0, 69.0, -0.22, 0.18, 0.54)
+    hit.glide_tone(bloodshot.ms(48), 325.0, 355.0, 67.0, 0.23, -0.24, 0.45)
+    cut("Ouch", move hit)?
+
+    let slam = audio.sfx.Track.new(bloodshot.ms(655), 48000u32)
+    slam.add_cinema_impact(0.04, 95.0, -7.0)
+    slam.stamp_thunk(bloodshot.ms(25), 0.0, 0.55)
+    slam.brush(0, 290.0, 550.0, 0.0, 0.57)
+    cut("Thud", move slam)?
+
+    let water = audio.sfx.Track.new(bloodshot.ms(745), 48000u32)
+    water.sweep(0, 420.0, 95.0, 2370.0, 1.0, -0.28, 0.2, 0.69)
+    water.brush(bloodshot.ms(105), 530.0, 3880.0, -0.12, 0.37)
+    water.glide_tone(bloodshot.ms(166), 104.0, 160.0, 617.0, 0.0, -0.25, 0.26)
+    water.glide_tone(bloodshot.ms(283), 145.0, 262.0, 887.0, 0.3, 0.22, 0.18)
+    cut("Splash", move water)?
+
+    let bell = audio.sfx.Track.new(bloodshot.ms(2510), 48000u32)
+    bell.chime(0, 521.0, 2200.0, 0.42, -0.15, 0.54)
+    bell.chime(bloodshot.ms(40), 1033.0, 1850.0, 0.31, 0.16, 0.25)
+    bell.chime(bloodshot.ms(298), 777.0, 1710.0, 0.32, 0.12, 0.48)
+    bell.add_early_reflections(0.21)
+    cut("Bell", move bell)?
+
+    let button = audio.sfx.Track.new(bloodshot.ms(160), 48000u32)
+    button.ticker_tick(0, 0.92, 0.6)
+    button.tap(0, 525.0, 0.62, 102.0, 0.03, 0.0, 0.38)
+    cut("Button", move button)?
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { build()?; 0u8 } catch {
+            e => { std.sys.Stdio.eprintln(e.detail); 1u8 }
+        }
+    }
+}

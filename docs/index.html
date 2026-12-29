@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beet 64 – A 3D platform adventure for Windows</title>
+  <meta name="description" content="Jump through 24 paintings in Rootspire Castle, outsmart 12 guardians and rescue 96 baby beets. Download Beet 64 for free on Windows.">
+  <meta name="theme-color" content="#17c8f6">
+  <link rel="canonical" href="https://nearbycoder.github.io/beet-64/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Beet 64 – A little beet on a big adventure">
+  <meta property="og:description" content="Explore 24 painted worlds and bring all 96 baby beets home. A free 3D platformer for Windows.">
+  <meta property="og:url" content="https://nearbycoder.github.io/beet-64/">
+  <meta property="og:image" content="https://nearbycoder.github.io/beet-64/media/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Beet leaps over a field of sunflowers with Rootspire Castle in the distance.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="media/beet.png" type="image/png">
+  <link rel="apple-touch-icon" href="media/beet.png">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/fredoka.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/titanone.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="worlds.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .5C5.47.5.2 5.77.2 12.3c0 5.22 3.38 9.64 8.07 11.2.59.11.8-.25.8-.57v-2.2c-3.28.71-3.97-1.39-3.97-1.39-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.19.09 1.81 1.22 1.81 1.22 1.05 1.81 2.77 1.29 3.44.99.1-.77.41-1.29.75-1.59-2.62-.29-5.38-1.31-5.38-5.83 0-1.29.46-2.34 1.22-3.17-.12-.3-.53-1.5.12-3.13 0 0 .99-.32 3.25 1.21.95-.26 1.95-.39 2.96-.39 1 0 2.01.13 2.95.39 2.26-1.53 3.25-1.21 3.25-1.21.65 1.63.24 2.83.12 3.13.76.83 1.21 1.88 1.21 3.17 0 4.53-2.76 5.53-5.39 5.82.42.36.8 1.09.8 2.2v3.22c0 .32.22.69.81.57A11.8 11.8 0 0 0 23.8 12.3C23.8 5.77 18.53.5 12 .5Z"/>
+    </symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.7c0-1.7 1.85-2.77 3.32-1.92l14.02 8.28a2.25 2.25 0 0 1 0 3.88L8.32 22.22A2.22 2.22 0 0 1 5 20.3z"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M8 4.5 16 12l-8 7.5" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></symbol>
+    <symbol id="star" viewBox="0 0 34 42"><path d="M17 2C14 17 14 17 2 21c12 3 13 3 15 19 2-16 3-16 15-19C20 17 20 17 17 2Z" fill="#ffcb30" stroke="#f18a21" stroke-width="2" stroke-linejoin="round"/><path d="m17 14 1 7-8 0 5-2z" fill="#fffadc"/></symbol>
+    <symbol id="wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path d="M0 27C109 46 174 46 258 28S424 9 516 26s161 21 258-1 169-20 266 1 161 23 244 7 116-15 156-9v36H0Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#worlds">Skip to the worlds</a>
+  <main>
+    <section class="hero" id="top" aria-labelledby="title">
+      <picture class="landscape">
+        <source media="(max-width: 760px)" srcset="media/cover-narrow.webp">
+        <img src="media/cover.webp" width="1840" height="855" alt="" fetchpriority="high">
+      </picture>
+      <header>
+        <a class="brand" href="#top"><img width="48" height="48" src="media/beet.png" alt="">Beet 64</a>
+        <nav id="navigation" aria-label="Main">
+          <a href="#worlds">Worlds</a>
+          <a href="#controls">How to play</a>
+          <a href="#download">Download</a>
+        </nav>
+        <a class="button code" href="https://github.com/nearbycoder/beet-64"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        <button id="menu" class="button round" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation" hidden><span></span></button>
+      </header>
+      <div class="hero-content">
+        <h1 id="title"><img src="media/logo.webp" width="1200" height="700" alt="Beet 64" fetchpriority="high"></h1>
+        <p>Jump into 24 painted worlds and bring<br> all 96 baby beets home!</p>
+        <div class="actions">
+          <a class="button yellow windows" href="https://github.com/nearbycoder/beet-64/releases/latest/download/Beet64-Windows.zip"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+          <a class="button watch" href="media/beet-64.mp4" id="watch"><svg aria-hidden="true"><use href="#play"/></svg>Watch trailer</a>
+        </div>
+      </div>
+      <svg class="wave" preserveAspectRatio="none" aria-hidden="true"><use href="#wave"/></svg>
+    </section>
+
+    <section id="worlds" class="world-section" aria-labelledby="world-title">
+      <h2 id="world-title"><svg aria-hidden="true"><use href="#star"/></svg>Pick a painting<svg aria-hidden="true"><use href="#star"/></svg></h2>
+      <p>Behind the locked doors of Rootspire Castle, every painting hides four baby beets. Choose a world to see its rescues.</p>
+      <div class="exhibit" aria-label="The 24 worlds" role="region" aria-roledescription="carousel" hidden>
+        <div class="paintings" id="paintings"></div>
+        <div class="paging">
+          <button id="previous" class="button round previous" aria-label="Previous paintings" aria-controls="paintings"><svg aria-hidden="true"><use href="#right"/></svg></button>
+          <div class="pages" aria-label="Choose a set of paintings" role="group"></div>
+          <p class="range" aria-live="polite" aria-atomic="true"></p>
+          <button id="next" class="button round" aria-label="Next paintings" aria-controls="paintings"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        </div>
+      </div>
+      <noscript><img class="fallback" width="1280" height="720" src="media/gallery.webp" alt="Beet looks up at the paintings in the Orchard Gallery."></noscript>
+    </section>
+
+    <section id="controls" class="controls" aria-labelledby="controls-title">
+      <svg class="wave flip" preserveAspectRatio="none" aria-hidden="true"><use href="#wave"/></svg>
+      <div class="manual">
+        <div class="moves">
+          <h2 id="controls-title">Master the moves</h2>
+          <p>Hold Jump for height. Tap again in midair for a spin. Kick off a wall to get your double jump back!</p>
+          <figure>
+            <img id="hud" loading="lazy" width="1280" height="720" src="media/keys.webp" alt="Beet in Aurora Ascent with keyboard prompts.">
+            <img class="sticker" width="115" height="115" src="media/flower.webp" alt="">
+          </figure>
+        </div>
+        <div class="inputs" hidden>
+          <div role="tablist" aria-label="Control scheme">
+            <button role="tab" id="keys" aria-controls="bindings" aria-selected="true">Keyboard<span> &amp; mouse</span></button>
+            <button role="tab" id="xbox" aria-controls="bindings" aria-selected="false" tabindex="-1">Xbox</button>
+            <button role="tab" id="touch" aria-controls="bindings" aria-selected="false" tabindex="-1">Touch</button>
+          </div>
+          <div id="bindings" aria-labelledby="keys" role="tabpanel" tabindex="0"></div>
+          <a href="https://github.com/nearbycoder/beet-64/blob/main/assets/Controls.png">See the full control guide <span aria-hidden="true">↗</span></a>
+        </div>
+        <noscript><a href="https://github.com/nearbycoder/beet-64/blob/main/Play.txt">Open the player guide</a></noscript>
+      </div>
+      <svg class="wave" preserveAspectRatio="none" aria-hidden="true"><use href="#wave"/></svg>
+    </section>
+
+    <section id="download" class="download" aria-labelledby="download-title">
+      <div class="hearts" aria-hidden="true"><img src="media/heart.webp" alt=""><img src="media/heart.webp" alt=""><img src="media/heart.webp" alt=""></div>
+      <h2 id="download-title">Bring the babies home!</h2>
+      <p>Find the golden key in the castle garden. Your first rescue is through the green door.</p>
+      <a class="button yellow windows" href="https://github.com/nearbycoder/beet-64/releases/latest/download/Beet64-Windows.zip"><svg aria-hidden="true"><use href="#windows"/></svg>Download for Windows</a>
+      <p class="version">Free download &nbsp;·&nbsp; v1.0.0 &nbsp;·&nbsp; 375 MiB ZIP</p>
+      <details>
+        <summary>Requirements &amp; installation</summary>
+        <p>You’ll need 64-bit Windows and a DirectX 12 graphics card with Shader Model 6. Keyboard and mouse, Xbox controllers and Windows touchscreens are supported.</p>
+        <p>Extract the entire ZIP. Open the <strong>Beet 64</strong> folder and launch <strong>Beet64.exe</strong>. Keep the Engine and Beet64 folders next to the launcher.</p>
+        <p><a href="https://github.com/nearbycoder/beet-64/blob/main/Play.txt">Read the player guide</a> · <a href="https://github.com/nearbycoder/beet-64/releases/latest">Release files and checksums</a></p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#top" aria-label="Beet 64, back to top"><img width="48" height="48" src="media/beet.png" alt="">Beet 64</a>
+    <p>Made with Unreal Engine 5.9 and <a href="https://github.com/anomalyco/bloodshot">Bloodshot</a></p>
+    <a class="source" href="https://github.com/nearbycoder/beet-64"><svg aria-hidden="true"><use href="#github"/></svg>View source</a>
+  </footer>
+
+  <dialog id="trailer" aria-labelledby="trailer-title">
+    <div class="cinema">
+      <h2 id="trailer-title">Beet 64 gameplay</h2>
+      <button class="button round close" aria-label="Close trailer" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <video controls playsinline preload="none" poster="media/poster.webp" width="1280" height="720" aria-label="A minute of gameplay in Rootspire Castle and eight paintings">
+        <track kind="captions" label="English" srclang="en" src="media/gameplay.vtt">
+      </video>
+      <a href="https://github.com/nearbycoder/beet-64/releases/latest/download/Beet64-Gameplay.mp4">Download the 1080p trailer</a>
+    </div>
+  </dialog>
+
+  <dialog id="course" aria-labelledby="course-name">
+    <div class="album">
+      <button class="button round close" aria-label="Close painting" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <img id="vista" width="1200" height="675" alt="">
+      <div class="page-content" aria-live="polite" aria-atomic="true">
+        <p id="gallery-label"></p>
+        <h2 id="course-name"></h2>
+        <p class="tally"><img src="media/seed.webp" alt=""><span id="seed-count"></span><img src="media/flag.webp" alt=""><span id="flag-count"></span></p>
+        <h3>Baby beet rescues</h3>
+        <ul id="rescues"></ul>
+        <div id="guardian" hidden><img width="620" height="349" alt=""><p><span></span><strong></strong></p></div>
+      </div>
+      <div class="paging">
+        <button class="button round previous" aria-label="Previous world"><svg aria-hidden="true"><use href="#right"/></svg></button>
+        <span id="position"></span>
+        <button class="button round next" aria-label="Next world"><svg aria-hidden="true"><use href="#right"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

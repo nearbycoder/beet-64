@@ -1,0 +1,86 @@
+/// Beet 64. The nursery turntable is also the source for the six game meshes.
+/// Work in centimetres. Place each part separately to inspect the silhouettes.
+namespace bloodshot.nursery
+
+priv fn p(r: f32, h: f32) -> bloodshot.Profile3D { bloodshot.profile3d(r, h) }
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+
+@derive(Copy)
+pub struct Nursery {
+    priv bulb: bloodshot.MeshId
+    priv pip: bloodshot.MeshId
+    priv bell: bloodshot.MeshId
+    priv clay: bloodshot.MeshId
+    priv hive: bloodshot.MeshId
+    priv cap: bloodshot.MeshId
+}
+
+priv fn nursery() -> bloodshot.Scene<Nursery> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let rig = Nursery {
+        bulb: g.add(bloodshot.Mesh3D.lathe([
+            p(0.0, 0.0), p(3.1, 2.0), p(5.1, 8.0), p(10.0, 12.0)
+            p(18.5, 15.4), p(27.5, 21.0), p(34.8, 29.0), p(39.5, 39.5)
+            p(41.0, 49.0), p(40.1, 58.5), p(36.0, 67.0), p(29.0, 73.0)
+            p(19.0, 76.5), p(11.0, 76.0), p(6.0, 74.5), p(0.0, 74.0)
+        ], 24)),
+        pip: g.add(bloodshot.Mesh3D.lathe([
+            p(0.0, -16.0), p(6.0, -14.5), p(10.0, -10.0), p(11.5, -4.0)
+            p(10.0, 3.0), p(6.0, 12.0), p(2.0, 17.0), p(0.0, 18.0)
+        ], 12)),
+        bell: g.add(bloodshot.Mesh3D.lathe([
+            p(0.0, 14.0), p(29.0, 13.0), p(35.0, 2.0), p(41.0, 0.0)
+            p(43.0, 4.0), p(42.0, 8.0), p(35.0, 13.0), p(30.0, 24.0)
+            p(28.0, 41.0), p(23.0, 51.0), p(16.0, 57.0), p(7.0, 59.0)
+            p(6.0, 63.0), p(0.0, 65.0)
+        ], 16)),
+        clay: g.add(bloodshot.Mesh3D.lathe([
+            p(0.0, 0.0), p(26.0, 0.0), p(29.0, 4.0), p(37.0, 45.0)
+            p(42.0, 46.0), p(43.0, 48.0), p(43.0, 58.0), p(41.0, 60.0)
+            p(35.0, 60.0), p(33.0, 58.0), p(32.0, 49.0), p(0.0, 49.0)
+        ], 12)),
+        hive: g.add(bloodshot.Mesh3D.lathe([
+            p(0.0, 0.0), p(23.0, 1.0), p(29.0, 5.0), p(30.0, 12.0)
+            p(28.0, 15.0), p(35.0, 18.0), p(36.0, 26.0), p(33.0, 30.0)
+            p(38.0, 34.0), p(38.0, 42.0), p(33.0, 46.0), p(35.0, 49.0)
+            p(34.0, 56.0), p(29.0, 60.0), p(26.0, 60.0), p(28.0, 65.0)
+            p(23.0, 71.0), p(15.0, 73.0), p(14.0, 77.0), p(0.0, 80.0)
+        ], 14)),
+        cap: g.add(bloodshot.Mesh3D.lathe([
+            p(0.0, 6.0), p(30.0, 0.0), p(39.0, 2.0), p(43.0, 6.5)
+            p(42.0, 13.0), p(36.0, 22.0), p(26.0, 30.0), p(13.0, 35.0)
+            p(0.0, 36.0)
+        ], 16))
+    }
+    let tl = bloodshot.Seq.new()
+    let _ = tl.beat("Sprout")
+    tl.seek(bloodshot.ms(1000))
+    bloodshot.Scene<Nursery> {
+        title: "Beet 64 Nursery", duration_ns: bloodshot.ms(1000), rig: move rig, geometry: move g
+        spec: bloodshot.CanvasSpec.hd1080p60(), tl: tl.compile_timeline()?, audio: []
+    }
+}
+
+impl bloodshot.Painter for Nursery {
+    fn draw(n: Nursery, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut view: ui.View<bloodshot.PreviewMsg>) {
+        view.stack("toolshed", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v =>
+            let eye = v(18.0 * bloodshot.secs(sample.t_ns), 99.0, 410.0)
+            let cam = bloodshot.Camera3D.photograph(eye, v(0.0, 40.0, 0.0), 412.0, 0.45, 0.9, 8.0)
+            stage.scene3d.begin_shutter(cam, cam, bloodshot.Trace3D { spp: 4u32, bounces: 3u32, environment: v(1.0, 0.96, 0.9) })
+            stage.scene3d.instance(n.bulb, bloodshot.Transform3D.at(v(-240.0, 0.0, 0.0)), bloodshot.Material3D { albedo: v(0.86, 0.024, 0.115) })
+            stage.scene3d.instance(n.pip, bloodshot.Transform3D.at(v(-144.0, 30.0, 0.0)), bloodshot.Material3D { albedo: v(1.0, 0.68, 0.03) })
+            stage.scene3d.instance(n.bell, bloodshot.Transform3D.at(v(-48.0, 0.0, 0.0)), bloodshot.Material3D { albedo: v(0.9, 0.47, 0.01) })
+            stage.scene3d.instance(n.clay, bloodshot.Transform3D.at(v(48.0, 0.0, 0.0)), bloodshot.Material3D { albedo: v(0.7, 0.15, 0.056) })
+            stage.scene3d.instance(n.hive, bloodshot.Transform3D.at(v(144.0, 0.0, 0.0)), bloodshot.Material3D { albedo: v(0.98, 0.35, 0.02) })
+            stage.scene3d.instance(n.cap, bloodshot.Transform3D.at(v(240.0, 0.0, 0.0)), bloodshot.Material3D { albedo: v(0.72, 0.06, 0.09) })
+        }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(nursery()?) } catch {
+            e => { std.sys.Stdio.eprintln(e.detail); 1u8 }
+        }
+    }
+}
